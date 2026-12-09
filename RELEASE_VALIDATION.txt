@@ -1,0 +1,18 @@
+R5.1 deployment edition — verification report
+R5 scientific code (engine.js, ephemeris.js) and map data retained verbatim in embedded HTML. Node scientific thresholds and 16,200 grid cells: PASS. USNO new moon reference 15/15 within 60s of rounded minutes; max residual 36.609s. Geometry 96 pairs, same Moshier ephemeris, maximum topocentric altitude residual 0.263 arcsec Moon, 0.251 arcsec Sun. No independent DE440/Horizons test. Chromium mobile emulation (390x844), content injection because local navigation blocked by environment: 64,800 cells on each of two dates, Baghdad F/A, no horizontal overflow, 2D/3D, language/theme, CSV/PNG downloads verified; JS errors 0. Native JavaScript bridge mock: byte-for-byte length and PNG signature / CSV header verified, print dispatch verified. Actual Android build, SDK lint, device WebView, native SAF/print, 8K export on Android, and GitHub Pages deployment not executed. Gradle 8.7 wrapper bootstrap script and GitHub Actions build supplied; first build requires internet. No APK or signed bundle. R5.1 is a packaging release candidate, not new astronomical validation.
+
+R5.1.1 startup correction: Chromium content injection PASS: no grid or report on fresh load, no auto-calculation on date/step change or 2D/3D/language toggle, explicit site calculation Baghdad A on Dec 10, explicit 2-degree global grid 16200 cells on Dec 9/10, Baghdad F/A, old grid/report invalidation, PNG export and fresh second page. Zero page errors. Native APK and live deployment not tested. Scientific engine unchanged.
+
+R5.1.2 FINAL STABLE RELEASE — limited presentation correction
+The four embedded scientific/data script blocks are byte-identical to R5.1.1. External engine.js and ephemeris.js retained unchanged. Node TESTS.js PASS (16,200 cells, conjunction, age, topocentric elongation, pre-conjunction and polar masks). Map toolbar responsive; F legend explicitly transparent; label locations require 13-pixel raster clearance, 25×25 footprint tested. Narrow classes intentionally omit letters, not color regions. Date 2026-12-10: C/D/E labels omitted because there was no qualifying location; all classes retained in legend. Chromium content injection test results:
+PASS fresh startup, exports disabled, F transparent legend
+PASS 2026-12-09 64800 cells, Baghdad F label footprint [('A', 48), ('B', 48), ('C', 48), ('D', 37), ('E', 33), ('F', 48)]
+PASS png (1440, 480)
+PASS hd4 (3840, 1280)
+PASS hd8 (7680, 2560)
+PASS 2026-12-10 64800 cells, Baghdad A label footprint [('A', 190), ('B', 19), ('F', 32)]
+PASS 2D/3D, labels, language, theme
+PASS old results invalidated on date change
+PASS mobile 390px layout, no overflow
+PASS zero JavaScript page errors
+Actual APK build, device WebView, live GitHub deployment and independent JPL DE440/Horizons validation remain untested. No claim of error-free software or full independent astronomical certification.
